@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка на обслуживание оргтехники</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+
+  <style>
+    :root {
+      --space-lg: 2.25rem;
+    }
+    body {
+      letter-spacing: 0.1px;
+    }
+    main.container {
+      padding-block: var(--space-lg);
+    }
+    form .grid {
+      gap: 1rem;
+    }
+    figure {
+      margin-top: var(--space-lg);
+    }
+    .muted {
+      opacity: .75;
+      font-size: .95rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Навигация -->
+  <nav class="container-fluid">
+    <ul>
+      <li><strong>Сервис заявок</strong></li>
+    </ul>
+    <ul>
+      <li><a href="#">Главная</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#" role="button">Оставить заявку</a></li>
+    </ul>
+  </nav>
+
+  <!-- Основной блок -->
+  <main class="container">
+    <div class="grid">
+      <section>
+        <hgroup>
+          <h2>Оставьте заявку на выезд специалиста</h2>
+          <h3>Принтеры, МФУ, сканеры — ремонт, диагностика, обслуживание</h3>
+        </hgroup>
+
+        <p class="muted">Заполните поля ниже — мы подтвердим визит и уточним детали по телефону.</p>
+
+        <!-- Форма заявки -->
+        <form id="requestForm" onsubmit="event.preventDefault(); handleSubmit();">
+          <div class="grid">
+            <div>
+              <label for="company">Название предприятия</label>
+              <input type="text" id="company" name="company" placeholder="ООО «Пример»" required />
+            </div>
+
+            <div>
+              <label for="model">Модель принтера / оргтехники</label>
+              <input type="text" id="model" name="model" placeholder="HP LaserJet Pro M404 / Canon i-SENSYS" required />
+            </div>
+          </div>
+
+          <label for="problem">Описание проблемы</label>
+          <textarea id="problem" name="problem" placeholder="Например: не тянет бумагу, ошибка 59.F0, полосит при печати…" rows="4" required></textarea>
+
+          <div class="grid">
+            <div>
+              <label for="phone">Номер телефона</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+7 (999) 123-45-67"
+                pattern="^\\+?\\d[\\d\\s()\\-]{9,}$"
+                inputmode="tel"
+                required
+              />
+              <small class="muted">Формат: +7 999 123-45-67</small>
+            </div>
+
+            <div>
+              <label for="date">Дата визита</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <div>
+              <label for="time">Время визита</label>
+              <input type="time" id="time" name="time" required />
+            </div>
+          </div>
+
+          <button type="submit">Отправить заявку</button>
+          <p id="formStatus" class="muted" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- DALL·E изображение -->
+        <figure>
+          <img src="https://oaidalleapiprodscus.blob.core.windows.net/private/org-vwzvCGrFhXw1HXBPIYQjvE8S/user-m0aHjQpAbfAq72fHhHk9BlL0/img-b3uYiVzz82mElAcmwVTHMfWs.png"
+               alt="Инженер обслуживает лазерный принтер в сервисном центре" />
+          <figcaption>Сгенерировано DALL·E</figcaption>
+        </figure>
+
+        <h3>Как это работает</h3>
+        <p>Мы получаем вашу заявку, подтверждаем удобное время, выезжаем на площадку, проводим диагностику и ремонт. При необходимости оформляем акт и рекомендации по обслуживанию.</p>
+
+        <h3>Что ускорит ремонт</h3>
+        <p>Укажите точную модель устройства, опишите ошибки/коды, приложите фото в следующей версии формы — так инженер возьмёт с собой нужные расходники и детали.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Блок подписки -->
+  <section aria-label="Subscribe example">
+    <div class="container">
+      <article>
+        <hgroup>
+          <h2>Получать чек-листы по обслуживанию</h2>
+          <h3>Раз в месяц — без спама</h3>
+        </hgroup>
+        <form class="grid" onsubmit="event.preventDefault(); alert('Спасибо! Вы подписаны.');">
+          <input type="text" id="firstname" name="firstname" placeholder="Ваше имя" aria-label="Ваше имя" required />
+          <input type="email" id="email" name="email" placeholder="name@example.com" aria-label="Email" required />
+          <button type="submit" onclick="event.preventDefault(); alert('Спасибо! Вы подписаны.');">Подписаться</button>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="container">
+    <small>
+      <a href="#">Политика конфиденциальности</a> •
+      <a href="#">Пользовательское соглашение</a>
+    </small>
+  </footer>
+
+  <script>
+    // Установим минимальную дату = сегодня (локально)
+    (function setMinDate() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const today = `${yyyy}-${mm}-${dd}`;
+      const dateInput = document.getElementById('date');
+      if (dateInput) dateInput.min = today;
+    })();
+
+    async function handleSubmit() {
+      const form = document.getElementById('requestForm');
+      const status = document.getElementById('formStatus');
+      const data = {
+        company: form.company.value.trim(),
+        model: form.model.value.trim(),
+        problem: form.problem.value.trim(),
+        phone: form.phone.value.trim(),
+        date: form.date.value,
+        time: form.time.value
+      };
+
+      try {
+        const response = await fetch("/api/create_application", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        if (result.status === "ok") {
+          status.textContent = "✅ Спасибо! Заявка отправлена.";
+          form.reset();
+        } else {
+          status.textContent = "⚠️ Ошибка: " + (result.message || "не удалось сохранить заявку.");
+        }
+      } catch (err) {
+        status.textContent = "❌ Ошибка соединения с сервером.";
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>
